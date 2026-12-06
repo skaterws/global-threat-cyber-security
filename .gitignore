@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+dev-server.log
+.dev.pid
+.DS_Store
+/freebuff-sites-build/assets/
+/freebuff-sites-build/build.log
+/freebuff-sites-build/.freebuff-generated
+/reviews/

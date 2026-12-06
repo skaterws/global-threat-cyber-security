@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  [id] {
+    scroll-margin-top: 90px;
+  }
+
+  body {
+    @apply bg-ink font-body text-bone antialiased;
+  }
+
+  ::selection {
+    @apply bg-bone text-ink;
+  }
+
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .container-x {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .eyebrow {
+    font-size: 10.5px;
+    line-height: 1.4;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: rgb(246 245 242 / 0.6);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    border-radius: 4px;
+    background-color: #f6f5f2;
+    color: #071820;
+    padding: 0.7rem 1rem;
+    font-size: 13px;
+    font-weight: 500;
+    transition: transform 0.15s ease-out;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .field-input {
+    width: 100%;
+    border: 1px solid rgb(246 245 242 / 0.35);
+    border-radius: 4px;
+    background-color: rgb(246 245 242 / 0.04);
+    padding: 0.85rem 1rem;
+    font-size: 14px;
+    color: #f6f5f2;
+    transition: border-color 0.25s, background-color 0.25s;
+  }
+
+  .field-input::placeholder {
+    color: rgb(246 245 242 / 0.55);
+  }
+
+  .field-input:focus {
+    outline: 2px solid rgb(246 245 242 / 0.7);
+    outline-offset: 2px;
+    border-color: rgb(246 245 242 / 0.7);
+    background-color: rgb(246 245 242 / 0.07);
+  }
+
+  .field-input option {
+    background-color: #0a1a20;
+    color: #f6f5f2;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
